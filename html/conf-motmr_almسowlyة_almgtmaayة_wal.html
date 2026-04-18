@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مؤتمر المسؤولية المجتمعية والتنمية المستدامة - منصة الشباب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--tr:.35s cubic-bezier(.4,0,.2,1);--c1:#f97316;--c2:#ef4444}
+[data-theme="light"]{--bg:#f4f6ff;--surface:#fff;--surface2:#f0f2ff;--border:rgba(100,110,200,.13);--text:#1a1d3a;--text2:#5a5f8a;--text3:#9298bf;--glow:rgba(108,99,255,.2);--nav:rgba(255,255,255,.9);--sh:0 8px 32px rgba(100,100,200,.10);--shlg:0 24px 64px rgba(80,80,180,.16);--prog:rgba(108,99,255,.06);--bno-bg:#fff4db;--bno:#d97706;--star:#c5c8e8;--star-a:#f59e0b}
+[data-theme="dark"]{--bg:#0d0e1a;--surface:#1a1d35;--surface2:#21243e;--border:rgba(120,130,255,.14);--text:#e8eaff;--text2:#8890c4;--text3:#5a6090;--glow:rgba(139,133,255,.25);--nav:rgba(13,14,26,.9);--sh:0 8px 32px rgba(0,0,0,.35);--shlg:0 24px 64px rgba(0,0,0,.5);--prog:rgba(139,133,255,.08);--bno-bg:#2d2600;--bno:#fbbf24;--star:#2e3154;--star-a:#f59e0b}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--tr),color var(--tr);overflow-x:hidden}
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);animation:bf 14s ease-in-out infinite}
+[data-theme="light"] .blob{opacity:.45}[data-theme="dark"] .blob{opacity:.18}
+.b1{width:500px;height:500px;background:radial-gradient(#f9731644,transparent 70%);top:-100px;right:-80px;animation-delay:0s}
+.b2{width:380px;height:380px;background:radial-gradient(#ef444433,transparent 70%);bottom:-60px;left:-60px;animation-delay:6s}
+@keyframes bf{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-18px) scale(1.05)}}
+.navbar{position:sticky;top:0;z-index:200;height:64px;background:var(--nav);backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;transition:background var(--tr),border-color var(--tr)}
+.nav-l{display:flex;align-items:center;gap:12px}
+.nav-logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px var(--glow);font-size:20px}
+.nav-name{font-size:14px;font-weight:900;color:var(--text);transition:color var(--tr)}
+.nav-sub{font-size:11px;color:var(--text3)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.tog{position:relative;width:60px;height:30px;background:var(--surface2);border:1.5px solid var(--border);border-radius:15px;cursor:pointer;overflow:hidden;flex-shrink:0;transition:all var(--tr)}
+.tog::before{content:'';position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#f97316,#facc15);box-shadow:0 2px 8px rgba(250,130,0,.35);transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+[data-theme="dark"] .tog::before{right:auto;left:2px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 2px 8px var(--glow)}
+.tog-i{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6px;pointer-events:none}
+.tog-i span{font-size:12px}
+.back{display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:26px;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .25s}
+.back:hover{border-color:var(--c1);color:var(--c1);transform:translateX(3px)}
+.back svg{transition:transform .25s}
+.back:hover svg{transform:translateX(3px)}
+</style>
+<style>
+.hero{position:relative;z-index:1;padding:52px 32px 36px;text-align:center}
+.ctag{display:inline-block;padding:5px 18px;border-radius:20px;font-size:13px;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));color:white;margin-bottom:16px;box-shadow:0 4px 14px var(--glow)}
+.hero h1{font-size:32px;font-weight:900;margin-bottom:8px;line-height:1.3}
+.grad{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gs 4s ease infinite}
+@keyframes gs{0%,100%{background-position:0%}50%{background-position:100%}}
+.hero p{font-size:14px;color:var(--text2);max-width:500px;margin:0 auto;animation:fd .55s .1s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:800px;margin:0 auto;padding:0 28px 64px;position:relative;z-index:1}
+.info-card{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:26px;margin-bottom:20px;box-shadow:var(--sh);animation:cin .5s .05s ease both;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:0;right:0;width:5px;height:100%;background:linear-gradient(180deg,var(--c1),var(--c2));border-radius:0 18px 18px 0}
+.info-t{font-size:16px;font-weight:900;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.info-t span{font-size:20px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.meta-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;transition:all .22s}
+.meta-item:hover{border-color:var(--c1);transform:translateY(-2px)}
+.mi-label{font-size:11px;font-weight:800;color:var(--text3);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.mi-val{font-size:14px;font-weight:700;color:var(--text);transition:color var(--tr)}
+.mez-card{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:26px;margin-bottom:20px;box-shadow:var(--sh);animation:cin .5s .10s ease both}
+.mez-t{font-size:16px;font-weight:900;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.mez-t span{font-size:20px}
+.mez-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.mez-item{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:8px;transition:all .22s}
+.mez-item:hover{border-color:var(--c1);transform:translateY(-2px)}
+.mez-check{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font-size:11px;color:white;flex-shrink:0}
+.mez-item span{font-size:12px;font-weight:700;color:var(--text2);transition:color var(--tr)}
+.reg-card{background:linear-gradient(135deg,var(--c1),var(--c2));border-radius:18px;padding:28px;text-align:center;box-shadow:0 8px 32px var(--glow);animation:cin .5s .15s ease both}
+.reg-t{font-size:20px;font-weight:900;color:white;margin-bottom:8px}
+.reg-s{font-size:13px;color:rgba(255,255,255,.8);margin-bottom:20px}
+.reg-btn{padding:12px 36px;border-radius:24px;border:2px solid white;background:white;color:var(--c1);font-family:'Cairo',sans-serif;font-size:14px;font-weight:900;cursor:pointer;transition:all .22s}
+.reg-btn:hover{background:transparent;color:white;transform:scale(1.05)}
+@keyframes cin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--c1);border-radius:3px}
+@media(max-width:640px){.navbar{padding:0 14px}.hero{padding:40px 14px 28px}.hero h1{font-size:24px}.wrap{padding:0 14px 44px}}
+</style></head><body><div class="blobs"><div class="blob b1"></div><div class="blob b2"></div></div>
+<nav class="navbar">
+  <div class="nav-l">
+    <div class="nav-logo">🎤</div>
+    <div><div class="nav-name">مؤتمر المسؤولية المجتمعية والتنمية المستدامة</div><div class="nav-sub">منصة المبادرات الحكومية للشباب</div></div>
+  </div>
+  <div class="nav-r">
+    <div class="tog" onclick="toggleTheme()"><div class="tog-i"><span>🌙</span><span>☀️</span></div></div>
+    <a class="back" href="conferences.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      رجوع للمؤتمرات
+    </a>
+  </div>
+</nav>
+<section class="hero">
+  <span class="ctag">منتدى</span>
+  <h1><span class="grad">مؤتمر المسؤولية المجتمعية والتنمية المستدامة</span></h1>
+  <p>ملتقى لمناقشة دور الشباب في تحقيق أهداف التنمية المستدامة</p>
+</section>
+<div class="wrap">
+  <div class="info-card">
+    <div class="info-t"><span>📋</span> تفاصيل الفعالية</div>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="mi-label"><span>📅</span>التاريخ</div><div class="mi-val">٥ سبتمبر ٢٠٢٥ - ٧ سبتمبر ٢٠٢٥</div></div>
+      <div class="meta-item"><div class="mi-label"><span>📍</span>الموقع</div><div class="mi-val">الإسكندرية</div></div>
+      <div class="meta-item"><div class="mi-label"><span>🏛</span>الجهة المنظمة</div><div class="mi-val">وزارة التضامن الاجتماعي</div></div>
+      <div class="meta-item"><div class="mi-label"><span>👥</span>الفئة المستهدفة</div><div class="mi-val">شباب مصر والعالم العربي</div></div>
+    </div>
+  </div>
+  <div class="mez-card">
+    <div class="mez-t"><span>⭐</span> المزايا والفوائد</div>
+    <div class="mez-grid"><div class="mez-item"><div class="mez-check">✓</div><span>ورش تدريبية</span></div><div class="mez-item"><div class="mez-check">✓</div><span>شهادات معتمدة</span></div><div class="mez-item"><div class="mez-check">✓</div><span>شبكة علاقات</span></div></div>
+  </div>
+  <div class="reg-card">
+    <div class="reg-t">سجل الآن وانضم إلى الحدث!</div>
+    <div class="reg-s">لا تفوّت فرصة المشاركة في هذا الحدث المميز</div>
+    <button class="reg-btn" onclick="alert('سيتم التوجيه لصفحة التسجيل قريباً')">سجل الآن ←</button>
+  </div>
+</div><script>
+const html=document.documentElement;
+html.setAttribute('data-theme',localStorage.getItem('theme')||'light');
+function toggleTheme(){const n=html.getAttribute('data-theme')==='light'?'dark':'light';html.setAttribute('data-theme',n);localStorage.setItem('theme',n)}
+function toggleStar(btn){btn.classList.toggle('on');btn.textContent=btn.classList.contains('on')?'★':'☆'}
+</script></body></html>

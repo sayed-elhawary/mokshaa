@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>المحافظات - منصة الشباب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--tr:.35s cubic-bezier(.4,0,.2,1);--c1:#ef4444;--c2:#f97316}
+[data-theme="light"]{--bg:#f4f6ff;--surface:#fff;--surface2:#f0f2ff;--border:rgba(100,110,200,.13);--text:#1a1d3a;--text2:#5a5f8a;--text3:#9298bf;--glow:rgba(108,99,255,.2);--nav:rgba(255,255,255,.9);--sh:0 8px 32px rgba(100,100,200,.10);--shlg:0 24px 64px rgba(80,80,180,.16);--prog:rgba(108,99,255,.06);--bno-bg:#fff4db;--bno:#d97706;--star:#c5c8e8;--star-a:#f59e0b}
+[data-theme="dark"]{--bg:#0d0e1a;--surface:#1a1d35;--surface2:#21243e;--border:rgba(120,130,255,.14);--text:#e8eaff;--text2:#8890c4;--text3:#5a6090;--glow:rgba(139,133,255,.25);--nav:rgba(13,14,26,.9);--sh:0 8px 32px rgba(0,0,0,.35);--shlg:0 24px 64px rgba(0,0,0,.5);--prog:rgba(139,133,255,.08);--bno-bg:#2d2600;--bno:#fbbf24;--star:#2e3154;--star-a:#f59e0b}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--tr),color var(--tr);overflow-x:hidden}
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);animation:bf 14s ease-in-out infinite}
+[data-theme="light"] .blob{opacity:.45}[data-theme="dark"] .blob{opacity:.18}
+.b1{width:500px;height:500px;background:radial-gradient(#ef444444,transparent 70%);top:-100px;right:-80px;animation-delay:0s}
+.b2{width:380px;height:380px;background:radial-gradient(#f9731633,transparent 70%);bottom:-60px;left:-60px;animation-delay:6s}
+@keyframes bf{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-18px) scale(1.05)}}
+.navbar{position:sticky;top:0;z-index:200;height:64px;background:var(--nav);backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;transition:background var(--tr),border-color var(--tr)}
+.nav-l{display:flex;align-items:center;gap:12px}
+.nav-logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px var(--glow);font-size:20px}
+.nav-name{font-size:14px;font-weight:900;color:var(--text);transition:color var(--tr)}
+.nav-sub{font-size:11px;color:var(--text3)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.tog{position:relative;width:60px;height:30px;background:var(--surface2);border:1.5px solid var(--border);border-radius:15px;cursor:pointer;overflow:hidden;flex-shrink:0;transition:all var(--tr)}
+.tog::before{content:'';position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#f97316,#facc15);box-shadow:0 2px 8px rgba(250,130,0,.35);transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+[data-theme="dark"] .tog::before{right:auto;left:2px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 2px 8px var(--glow)}
+.tog-i{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6px;pointer-events:none}
+.tog-i span{font-size:12px}
+.back{display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:26px;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .25s}
+.back:hover{border-color:var(--c1);color:var(--c1);transform:translateX(3px)}
+.back svg{transition:transform .25s}
+.back:hover svg{transform:translateX(3px)}
+</style>
+<style>
+.hero{position:relative;z-index:1;padding:52px 32px 40px;text-align:center}
+.hero h1{font-size:36px;font-weight:900;margin-bottom:10px;animation:fd .5s ease both}
+.grad{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gs 4s ease infinite}
+@keyframes gs{0%,100%{background-position:0%}50%{background-position:100%}}
+.hero p{font-size:14px;color:var(--text2);max-width:460px;margin:0 auto 28px;animation:fd .55s .1s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.hstats{display:flex;justify-content:center;flex-wrap:wrap;animation:fd .6s .18s ease both}
+.hstat{padding:14px 30px;border-left:1px solid var(--border);text-align:center;transition:border-color var(--tr)}
+.hstat:last-child{border-left:none}
+.hstat-n{font-size:24px;font-weight:900;color:var(--c1)}
+.hstat-l{font-size:12px;color:var(--text3);margin-top:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px 64px;position:relative;z-index:1}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.sec-t{font-size:20px;font-weight:900;color:var(--text);transition:color var(--tr)}
+.sec-c{padding:5px 14px;border-radius:20px;background:rgba(108,99,255,.1);border:1px solid var(--border);color:var(--c1);font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:26px 22px 22px;position:relative;overflow:hidden;cursor:pointer;transition:all .32s;box-shadow:var(--sh);animation:cin .5s ease both}
+.card::after{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:0;transition:.3s;z-index:0}
+.card:hover{transform:translateY(-7px);box-shadow:var(--shlg);border-color:var(--c1)}
+.card:hover::after{opacity:.04}
+.card>*{position:relative;z-index:1}
+.card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.16s}.card:nth-child(5){animation-delay:.20s}.card:nth-child(6){animation-delay:.24s}.card:nth-child(7){animation-delay:.28s}.card:nth-child(8){animation-delay:.32s}.card:nth-child(9){animation-delay:.36s}.card:nth-child(10){animation-delay:.40s}.card:nth-child(11){animation-delay:.44s}.card:nth-child(12){animation-delay:.48s}.card:nth-child(13){animation-delay:.52s}.card:nth-child(14){animation-delay:.56s}
+@keyframes cin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.star{position:absolute;top:14px;right:16px;background:none;border:none;cursor:pointer;color:var(--star);font-size:19px;transition:all .22s;z-index:2;line-height:1}
+.star:hover{transform:scale(1.3);color:var(--star-a)}.star.on{color:var(--star-a)}
+.cemo{font-size:44px;text-align:center;margin-bottom:12px;display:block;animation:ef 4s ease-in-out infinite}
+@keyframes ef{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cname{font-size:19px;font-weight:900;color:var(--text);text-align:center;margin-bottom:10px;transition:color var(--tr)}
+.badge{display:block;width:fit-content;margin:0 auto 14px;padding:5px 15px;border-radius:20px;font-size:12px;font-weight:800}
+.by{background:var(--c1);color:white;box-shadow:0 3px 12px var(--glow)}
+.bn{background:var(--bno-bg);color:var(--bno)}
+.prog{background:var(--prog);border-radius:12px;padding:12px 14px;border:1px solid var(--border);transition:background var(--tr)}
+.pname{font-size:13px;font-weight:800;color:var(--text);margin-bottom:4px;transition:color var(--tr)}
+.pdesc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:8px}
+.plink{font-size:12px;font-weight:800;color:var(--c1);background:none;border:none;cursor:pointer;font-family:'Cairo',sans-serif;padding:0;text-decoration:none}
+.clist{list-style:none;padding:0;margin:0 0 5px}
+.clist li{font-size:12px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px;transition:color var(--tr)}
+.clist li:last-child{border-bottom:none}
+.clist li::before{content:'';width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));flex-shrink:0}
+.csoon{text-align:center;font-size:11px;color:var(--text3);margin-top:8px;font-weight:700}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--c1);border-radius:3px}
+@media(max-width:640px){.navbar{padding:0 14px}.hero{padding:40px 14px 28px}.hero h1{font-size:26px}.wrap{padding:0 14px 44px}}
+</style></head><body><div class="blobs"><div class="blob b1"></div><div class="blob b2"></div></div>
+<nav class="navbar">
+  <div class="nav-l">
+    <div class="nav-logo">🗺️</div>
+    <div><div class="nav-name">المحافظات</div><div class="nav-sub">منصة المبادرات الحكومية للشباب</div></div>
+  </div>
+  <div class="nav-r">
+    <div class="tog" onclick="toggleTheme()"><div class="tog-i"><span>🌙</span><span>☀️</span></div></div>
+    <a class="back" href="initiatives.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      رجوع للرئيسية
+    </a>
+  </div>
+</nav>
+<section class="hero">
+  <h1>مبادرات <span class="grad">المحافظات</span></h1>
+  <p>تعرف على المبادرات الحكومية في محافظتك وانضم إليها</p>
+  <div class="hstats">
+    <div class="hstat"><div class="hstat-n">14</div><div class="hstat-l">محافظة</div></div>
+    <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">مبادرات نشطة</div></div>
+    <div class="hstat"><div class="hstat-n">+200</div><div class="hstat-l">مستفيد</div></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="sec-h"><div class="sec-t">جميع المحافظات</div><div class="sec-c">14 محافظة</div></div>
+  <div class="grid">
+    <div class="card" onclick="window.location.href='gov-alqahra.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">القاهرة</div>
+      <span class="badge by">1 مبادرة</span>
+      <div class="prog">
+          <div class="pname">مبادرة شباب القاهرة المبدع</div>
+          <div class="pdesc">دعم المشاريع الإبداعية والفنية للشباب في محافظة القاهرة</div>
+          <a class="plink" href="gov-alqahra.html">عرض التفاصيل ←</a>
+        </div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-algyza.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">الجيزة</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-aleskndrya.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">الإسكندرية</div>
+      <span class="badge by">1 مبادرة</span>
+      <div class="prog">
+          <div class="pname">برنامج الإسكندرية الخضراء</div>
+          <div class="pdesc">مبادرة بيئية لتشجير المحافظة ونشر الوعي البيئي</div>
+          <a class="plink" href="gov-aleskndrya.html">عرض التفاصيل ←</a>
+        </div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-alshrqya.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">الشرقية</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-aldqhlya.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">الدقهلية</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-albhyra.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">البحيرة</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-almnwfya.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">المنوفية</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-alغrbya.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">الغربية</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-alqlywbya.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">القليوبية</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-swhag.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">سوهاج</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-qna.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">قنا</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-alaqsr.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">الأقصر</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-aswan.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">أسوان</div>
+      <span class="badge by">1 مبادرة</span>
+      <div class="prog">
+          <div class="pname">مشروع أسوان الرقمية</div>
+          <div class="pdesc">تحويل أسوان إلى مدينة ذكية بمشاركة الشباب</div>
+          <a class="plink" href="gov-aswan.html">عرض التفاصيل ←</a>
+        </div>
+    </div>
+    <div class="card" onclick="window.location.href='gov-asywt.html'">
+      <button class="star" onclick="event.stopPropagation();toggleStar(this)">☆</button>
+      <span class="cemo">🏛</span>
+      <div class="cname">أسيوط</div>
+      <span class="badge bn">لا توجد مبادرات حالياً</span>
+      <ul class="clist"><li>مشاريع تنموية محلية</li><li>فرص عمل للشباب</li><li>برامج تدريبية</li></ul><div class="csoon">قريباً</div>
+    </div></div>
+</div><script>
+const html=document.documentElement;
+html.setAttribute('data-theme',localStorage.getItem('theme')||'light');
+function toggleTheme(){const n=html.getAttribute('data-theme')==='light'?'dark':'light';html.setAttribute('data-theme',n);localStorage.setItem('theme',n)}
+function toggleStar(btn){btn.classList.toggle('on');btn.textContent=btn.classList.contains('on')?'★':'☆'}
+</script></body></html>

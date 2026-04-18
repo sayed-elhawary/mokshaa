@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مركز التنمية المستدامة - منصة الشباب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--tr:.35s cubic-bezier(.4,0,.2,1);--c1:#16a34a;--c2:#15803d}
+[data-theme="light"]{--bg:#f4f6ff;--surface:#fff;--surface2:#f0f2ff;--border:rgba(100,110,200,.13);--text:#1a1d3a;--text2:#5a5f8a;--text3:#9298bf;--glow:rgba(108,99,255,.2);--nav:rgba(255,255,255,.9);--sh:0 8px 32px rgba(100,100,200,.10);--shlg:0 24px 64px rgba(80,80,180,.16);--prog:#f0f2ff;--bno-bg:#fff4db;--bno:#d97706;--star:#c5c8e8;--star-a:#f59e0b}
+[data-theme="dark"]{--bg:#0d0e1a;--surface:#1a1d35;--surface2:#21243e;--border:rgba(120,130,255,.14);--text:#e8eaff;--text2:#8890c4;--text3:#5a6090;--glow:rgba(139,133,255,.25);--nav:rgba(13,14,26,.9);--sh:0 8px 32px rgba(0,0,0,.35);--shlg:0 24px 64px rgba(0,0,0,.5);--prog:rgba(139,133,255,.08);--bno-bg:#2d2600;--bno:#fbbf24;--star:#2e3154;--star-a:#f59e0b}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--tr),color var(--tr);overflow-x:hidden}
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);animation:bf 14s ease-in-out infinite}
+[data-theme="light"] .blob{opacity:.45}[data-theme="dark"] .blob{opacity:.18}
+.b1{width:500px;height:500px;background:radial-gradient(,transparent 70%);top:-100px;right:-80px;animation-delay:0s}
+.b2{width:350px;height:350px;background:radial-gradient(,transparent 70%);bottom:-60px;left:-60px;animation-delay:6s}
+@keyframes bf{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+.navbar{position:sticky;top:0;z-index:200;height:64px;background:var(--nav);backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;transition:background var(--tr),border-color var(--tr)}
+.nav-l{display:flex;align-items:center;gap:12px}
+.nav-logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px var(--glow)}
+.nav-logo span{font-size:20px}
+.nav-name{font-size:14px;font-weight:900;color:var(--text);transition:color var(--tr)}
+.nav-sub{font-size:11px;color:var(--text3)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.tog{position:relative;width:60px;height:30px;background:var(--surface2);border:1.5px solid var(--border);border-radius:15px;cursor:pointer;overflow:hidden;flex-shrink:0;transition:all var(--tr)}
+.tog::before{content:'';position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#f97316,#facc15);box-shadow:0 2px 8px rgba(250,130,0,.35);transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+[data-theme="dark"] .tog::before{right:auto;left:2px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 2px 8px var(--glow)}
+.tog-i{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6px;pointer-events:none}
+.tog-i span{font-size:12px}
+.back{display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:26px;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .25s}
+.back:hover{border-color:var(--c1);color:var(--c1);transform:translateX(3px)}
+.back svg{transition:transform .25s}
+.back:hover svg{transform:translateX(3px)}
+.hero{position:relative;z-index:1;padding:52px 32px 40px;text-align:center}
+.hero-emo{font-size:80px;display:block;margin-bottom:16px;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero h1{font-size:36px;font-weight:900;margin-bottom:10px;animation:fd .5s ease both}
+.hero h1 span{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gs 4s ease infinite}
+@keyframes gs{0%,100%{background-position:0%}50%{background-position:100%}}
+.hero p{font-size:14px;color:var(--text2);max-width:480px;margin:0 auto 28px;animation:fd .55s .1s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:fd .6s .18s ease both}
+.hbadge{padding:7px 20px;border-radius:24px;font-size:13px;font-weight:700;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);display:flex;align-items:center;gap:6px}
+.hbadge.accent{background:linear-gradient(135deg,var(--c1),var(--c2));color:white;border:none;box-shadow:0 4px 16px var(--glow)}
+.wrap{max-width:900px;margin:0 auto;padding:0 28px 64px;position:relative;z-index:1}
+
+/* ABOUT CARD */
+.about-card{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:28px;margin-bottom:24px;box-shadow:var(--sh);animation:cin .5s .05s ease both;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:0;right:0;width:6px;height:100%;background:linear-gradient(180deg,var(--c1),var(--c2));border-radius:0 20px 20px 0}
+.about-title{font-size:16px;font-weight:900;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px;transition:color var(--tr)}
+.about-title span{font-size:20px}
+.about-text{font-size:14px;color:var(--text2);line-height:1.8;transition:color var(--tr)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}
+.feat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:10px;transition:all .25s}
+.feat:hover{border-color:var(--c1);transform:translateY(-2px)}
+.feat-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));flex-shrink:0}
+.feat span{font-size:13px;font-weight:700;color:var(--text2);transition:color var(--tr)}
+
+/* PROGRAMS SECTION */
+.sec-title{font-size:18px;font-weight:900;color:var(--text);margin-bottom:18px;display:flex;align-items:center;gap:8px;transition:color var(--tr)}
+.sec-title span{font-size:22px}
+
+/* PROGRAM CARD */
+.prog-card{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:var(--sh);animation:cin .5s .15s ease both;transition:all .3s;cursor:pointer;position:relative;overflow:hidden}
+.prog-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:0;transition:.3s;border-radius:18px;z-index:0}
+.prog-card:hover{transform:translateY(-4px);box-shadow:var(--shlg);border-color:var(--c1)}
+.prog-card:hover::after{opacity:.04}
+.prog-card>*{position:relative;z-index:1}
+.prog-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:12px}
+.prog-name{font-size:16px;font-weight:900;color:var(--text);transition:color var(--tr)}
+.prog-badge{padding:5px 14px;border-radius:20px;font-size:11px;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));color:white;white-space:nowrap;box-shadow:0 3px 10px var(--glow);flex-shrink:0}
+.prog-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px;transition:color var(--tr)}
+.prog-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.meta-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text3);background:var(--surface2);padding:5px 12px;border-radius:20px;border:1px solid var(--border);transition:all var(--tr)}
+.prog-footer{display:flex;justify-content:flex-end}
+.reg-btn{padding:10px 26px;border-radius:24px;border:none;background:linear-gradient(135deg,var(--c1),var(--c2));color:white;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px var(--glow);transition:all .25s}
+.reg-btn:hover{transform:scale(1.05);box-shadow:0 6px 20px var(--glow)}
+
+/* NO PROGRAMS */
+.no-prog{background:var(--surface);border:1.5px dashed var(--border);border-radius:18px;padding:48px;text-align:center;animation:cin .5s .15s ease both}
+.no-prog-emo{font-size:48px;margin-bottom:14px;opacity:.6}
+.no-prog-t{font-size:17px;font-weight:800;color:var(--text2);margin-bottom:8px}
+.no-prog-s{font-size:13px;color:var(--text3)}
+.coming-list{list-style:none;padding:0;margin:16px auto 0;max-width:260px;text-align:right}
+.coming-list li{font-size:13px;color:var(--text2);padding:6px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;transition:color var(--tr),border-color var(--tr)}
+.coming-list li:last-child{border-bottom:none}
+.coming-list li::before{content:'';width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));flex-shrink:0}
+
+@keyframes cin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--c1);border-radius:3px}
+@media(max-width:640px){.navbar{padding:0 14px}.hero{padding:40px 14px 28px}.hero h1{font-size:26px}.hero-emo{font-size:60px}.wrap{padding:0 14px 44px}}
+</style>
+</head>
+<body>
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+<nav class="navbar">
+  <div class="nav-l">
+    <div class="nav-logo"><span>🌱</span></div>
+    <div><div class="nav-name">مركز التنمية المستدامة</div><div class="nav-sub">منصة المبادرات الحكومية للشباب</div></div>
+  </div>
+  <div class="nav-r">
+    <div class="tog" onclick="toggleTheme()"><div class="tog-i"><span>🌙</span><span>☀️</span></div></div>
+    <a class="back" href="centers.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      رجوع للمراكز
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="hero-emo">🌱</span>
+  <h1><span>مركز التنمية المستدامة</span></h1>
+  <p>تمكين الشباب من قيادة مسيرة التنمية المستدامة وحماية البيئة.</p>
+  <div class="hero-badges">
+    <div class="hbadge accent">⚡ مركز نشط</div>
+    <div class="hbadge">📍 منصة المبادرات</div>
+    <div class="hbadge">🇪🇬 شباب مصر</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="about-card">
+    <div class="about-title"><span>ℹ️</span> عن المركز</div>
+    <div class="about-text">تمكين الشباب من قيادة مسيرة التنمية المستدامة وحماية البيئة. يهدف المركز إلى تمكين الشباب المصري وتزويدهم بالمهارات والمعرفة اللازمة لمواجهة تحديات العصر والمنافسة في سوق العمل المحلي والدولي.</div>
+    <div class="features-grid">
+      <div class="feat"><div class="feat-dot"></div><span>برامج تدريبية متخصصة</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>ورش عمل عملية</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>شهادات معتمدة</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>إرشاد مهني</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>شبكة علاقات</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>فرص توظيف</span></div>
+    </div>
+  </div>
+
+  <div class="sec-title"><span>📋</span> البرامج المتاحة</div>
+
+  <div class="no-prog">
+    <div class="no-prog-emo">🔜</div>
+    <div class="no-prog-t">لا توجد برامج حالياً</div>
+    <div class="no-prog-s">البرامج قيد التجهيز وستُطلق قريباً</div>
+    <ul class="coming-list">
+      <li>برامج تدريبية متخصصة</li>
+      <li>ورش عمل عملية</li>
+      <li>شهادات معتمدة</li>
+      <li>فرص توظيف مباشرة</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const html=document.documentElement;
+html.setAttribute('data-theme', localStorage.getItem('theme')||'light');
+function toggleTheme(){const n=html.getAttribute('data-theme')==='light'?'dark':'light';html.setAttribute('data-theme',n);localStorage.setItem('theme',n)}
+</script>
+</body>
+</html>

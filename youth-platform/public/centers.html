@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>المراكز - منصة الشباب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--tr:.35s cubic-bezier(.4,0,.2,1)}
+[data-theme="light"]{--bg:#f0f2ff;--bg2:#e8ebff;--surface:#fff;--surface2:#f7f8ff;--border:rgba(100,110,200,.13);--text:#1a1d3a;--text2:#5a5f8a;--text3:#9298bf;--accent:#6c63ff;--accent2:#ff6584;--accent3:#43e8ad;--glow:rgba(108,99,255,.18);--nav:rgba(255,255,255,.88);--chover:rgba(108,99,255,.05);--bno-bg:#fff4db;--bno:#d97706;--star:#c5c8e8;--star-a:#f59e0b;--prog:rgba(108,99,255,.06);--sh:0 8px 32px rgba(100,100,200,.10);--shlg:0 24px 64px rgba(80,80,180,.16)}
+[data-theme="dark"]{--bg:#0d0e1a;--bg2:#13152a;--surface:#1a1d35;--surface2:#21243e;--border:rgba(120,130,255,.14);--text:#e8eaff;--text2:#8890c4;--text3:#5a6090;--accent:#8b85ff;--accent2:#ff6584;--accent3:#43e8ad;--glow:rgba(139,133,255,.25);--nav:rgba(13,14,26,.9);--chover:rgba(139,133,255,.08);--bno-bg:#2d2600;--bno:#fbbf24;--star:#2e3154;--star-a:#f59e0b;--prog:rgba(139,133,255,.08);--sh:0 8px 32px rgba(0,0,0,.35);--shlg:0 24px 64px rgba(0,0,0,.5)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--tr),color var(--tr);overflow-x:hidden}
+
+/* BG BLOBS */
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);animation:blobf 14s ease-in-out infinite;transition:opacity var(--tr)}
+[data-theme="light"] .blob{opacity:.5}
+[data-theme="dark"]  .blob{opacity:.2}
+.b1{width:500px;height:500px;background:radial-gradient(#6c63ff44,transparent 70%);top:-120px;right:-80px;animation-delay:0s}
+.b2{width:380px;height:380px;background:radial-gradient(#ff658433,transparent 70%);bottom:-60px;left:-60px;animation-delay:5s}
+.b3{width:280px;height:280px;background:radial-gradient(#43e8ad33,transparent 70%);top:45%;left:42%;animation-delay:9s}
+@keyframes blobf{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(28px,-18px) scale(1.06)}66%{transform:translate(-18px,28px) scale(.95)}}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:200;height:66px;background:var(--nav);backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--border);padding:0 36px;display:flex;align-items:center;justify-content:space-between;transition:background var(--tr),border-color var(--tr)}
+.nav-l{display:flex;align-items:center;gap:14px}
+.nav-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px var(--glow);flex-shrink:0}
+.nav-logo svg{width:22px;height:22px;fill:white}
+.nav-name{font-size:15px;font-weight:900;color:var(--text);transition:color var(--tr)}
+.nav-sub{font-size:11px;color:var(--text3);transition:color var(--tr)}
+.nav-r{display:flex;align-items:center;gap:10px}
+
+/* THEME TOGGLE */
+.tog{position:relative;width:62px;height:30px;background:var(--surface2);border:1.5px solid var(--border);border-radius:15px;cursor:pointer;transition:all var(--tr);overflow:hidden;flex-shrink:0}
+.tog::before{content:'';position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#f97316,#facc15);box-shadow:0 2px 8px rgba(250,130,0,.35);transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+[data-theme="dark"] .tog::before{right:auto;left:2px;background:linear-gradient(135deg,#6c63ff,#818cf8);box-shadow:0 2px 8px rgba(108,99,255,.45)}
+.tog-icons{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6px;pointer-events:none}
+.tog-icons span{font-size:12px;line-height:1}
+
+/* BACK */
+.back{display:flex;align-items:center;gap:7px;padding:9px 20px;border-radius:28px;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .25s}
+.back:hover{border-color:var(--accent);color:var(--accent);background:var(--chover);transform:translateX(3px)}
+.back svg{transition:transform .25s}
+.back:hover svg{transform:translateX(3px)}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding:60px 36px 44px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 20px;border-radius:24px;background:var(--chover);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:700;margin-bottom:20px;animation:fdown .5s ease both}
+.hero-badge span{font-size:16px;animation:spn 4s linear infinite;display:inline-block}
+@keyframes spn{to{transform:rotate(360deg)}}
+.hero h1{font-size:40px;font-weight:900;line-height:1.2;margin-bottom:12px;animation:fdown .55s .08s ease both}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gshift 4s ease infinite}
+@keyframes gshift{0%,100%{background-position:0%}50%{background-position:100%}}
+.hero p{font-size:15px;color:var(--text2);max-width:480px;margin:0 auto 32px;animation:fdown .6s .15s ease both}
+.hstats{display:flex;justify-content:center;flex-wrap:wrap;animation:fdown .65s .22s ease both}
+.hstat{padding:16px 32px;border-left:1px solid var(--border);text-align:center;transition:border-color var(--tr)}
+.hstat:last-child{border-left:none}
+.hstat-n{font-size:26px;font-weight:900;color:var(--accent)}
+.hstat-l{font-size:12px;color:var(--text3);margin-top:2px}
+@keyframes fdown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+/* CONTAINER */
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px 64px;position:relative;z-index:1}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.sec-t{font-size:20px;font-weight:900;color:var(--text);transition:color var(--tr)}
+.sec-c{padding:5px 16px;border-radius:20px;background:var(--chover);border:1px solid var(--border);color:var(--accent);font-size:12px;font-weight:800}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+
+/* CARD */
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:22px;padding:26px 24px 22px;position:relative;overflow:hidden;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);box-shadow:var(--sh);animation:cin .5s ease both}
+.card::after{content:'';position:absolute;inset:0;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;transition:opacity .35s;z-index:0}
+.card:hover{transform:translateY(-8px) scale(1.01);box-shadow:var(--shlg);border-color:var(--accent)}
+.card:hover::after{opacity:.04}
+.card>*{position:relative;z-index:1}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.10s}.card:nth-child(3){animation-delay:.15s}.card:nth-child(4){animation-delay:.20s}.card:nth-child(5){animation-delay:.25s}.card:nth-child(6){animation-delay:.30s}.card:nth-child(7){animation-delay:.35s}.card:nth-child(8){animation-delay:.40s}.card:nth-child(9){animation-delay:.45s}.card:nth-child(10){animation-delay:.50s}
+@keyframes cin{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* STAR */
+.star{position:absolute;top:16px;right:18px;background:none;border:none;cursor:pointer;color:var(--star);font-size:20px;transition:all .25s;z-index:2;line-height:1}
+.star:hover{transform:scale(1.3);color:var(--star-a)}
+.star.on{color:var(--star-a);animation:spop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes spop{0%{transform:scale(1)}50%{transform:scale(1.5)}100%{transform:scale(1)}}
+
+/* EMOJI */
+.emo{font-size:50px;text-align:center;margin-bottom:14px;display:block;animation:efloat 4s ease-in-out infinite}
+@keyframes efloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* NAME */
+.cname{font-size:19px;font-weight:900;color:var(--text);text-align:center;margin-bottom:11px;transition:color var(--tr)}
+
+/* BADGE */
+.badge{display:block;width:fit-content;margin:0 auto 16px;padding:5px 16px;border-radius:20px;font-size:12px;font-weight:800}
+.by{background:var(--accent);color:white;box-shadow:0 4px 14px var(--glow)}
+.bn{background:var(--bno-bg);color:var(--bno)}
+
+/* PROGRAM */
+.prog{background:var(--prog);border-radius:14px;padding:13px 15px;border:1px solid var(--border);transition:background var(--tr),border-color var(--tr)}
+.pname{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;transition:color var(--tr)}
+.pdesc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:9px;transition:color var(--tr)}
+.pfooter{display:flex;align-items:center;justify-content:space-between}
+.pdate{font-size:11px;color:var(--text3)}
+.plink{font-size:12px;font-weight:800;color:var(--accent);background:none;border:none;cursor:pointer;font-family:'Cairo',sans-serif;padding:0;transition:all .2s;text-decoration:none}
+.plink:hover{opacity:.7;letter-spacing:.5px}
+
+/* COMING LIST */
+.clist{list-style:none;padding:0;margin:0 0 6px}
+.clist li{font-size:13px;color:var(--text2);padding:5px 0;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);transition:color var(--tr),border-color var(--tr)}
+.clist li:last-child{border-bottom:none}
+.clist li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.csoon{text-align:center;font-size:12px;color:var(--text3);margin-top:9px;font-weight:700;transition:color var(--tr)}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+@media(max-width:640px){.navbar{padding:0 14px}.hero{padding:44px 16px 32px}.hero h1{font-size:28px}.wrap{padding:0 14px 44px}.hstat{padding:12px 18px}}
+</style>
+</head>
+<body>
+
+<div class="blobs">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-l">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+    </div>
+    <div>
+      <div class="nav-name">المراكز</div>
+      <div class="nav-sub">منصة المبادرات الحكومية للشباب</div>
+    </div>
+  </div>
+  <div class="nav-r">
+    <div class="tog" onclick="toggleTheme()" title="تبديل المظهر">
+      <div class="tog-icons"><span>🌙</span><span>☀️</span></div>
+    </div>
+    <a class="back" href="initiatives.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      رجوع
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span>⚡</span> مراكز الشباب المصري</div>
+  <h1>اكتشف <span class="grad">مراكز الإبداع</span><br/>والابتكار</h1>
+  <p>برامج تدريبية متخصصة ومراكز تطوير مصممة لتمكين شباب مصر في عالم اليوم</p>
+  <div class="hstats">
+    <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l">مركز نشط</div></div>
+    <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">برامج متاحة</div></div>
+    <div class="hstat"><div class="hstat-n">500+</div><div class="hstat-l">مستفيد</div></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="sec-h">
+    <div class="sec-t">جميع المراكز</div>
+    <div class="sec-c">10 مراكز</div>
+  </div>
+  <div class="grid">
+
+    <div class="card" onclick="window.location.href='center-entrepreneurship.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">🚀</span>
+      <div class="cname">مركز ريادة الأعمال</div>
+      <span class="badge by">1 برنامج</span>
+      <div class="prog">
+        <div class="pname">برنامج حاضنة الأعمال</div>
+        <div class="pdesc">دعم الشركات الناشئة من الفكرة حتى الإطلاق</div>
+        <div class="pfooter"><span class="pdate">بداية: ٢٢٥/٤/١</span><a class="plink" href="#">التفاصيل ←</a></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-tech.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">💡</span>
+      <div class="cname">مركز الإبداع التكنولوجي</div>
+      <span class="badge bn">لا توجد برامج حالياً</span>
+      <ul class="clist"><li>برامج تدريبية متخصصة</li><li>ورش عمل عملية</li><li>شهادات معتمدة</li></ul>
+      <div class="csoon">قريباً</div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-ai.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">🤖</span>
+      <div class="cname">مركز الذكاء الاصطناعي</div>
+      <span class="badge by">1 برنامج</span>
+      <div class="prog">
+        <div class="pname">دبلومة الذكاء الاصطناعي</div>
+        <div class="pdesc">برنامج تدريبي متقدم في تقنيات الذكاء الاصطناعي والتعلم الآلي</div>
+        <div class="pfooter"><span class="pdate">بداية: ٢٢٥/٦/١٥</span><a class="plink" href="#">التفاصيل ←</a></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-vocational.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">🎯</span>
+      <div class="cname">مركز التدريب المهني</div>
+      <span class="badge bn">لا توجد برامج حالياً</span>
+      <ul class="clist"><li>برامج تدريبية متخصصة</li><li>ورش عمل عملية</li><li>شهادات معتمدة</li></ul>
+      <div class="csoon">قريباً</div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-energy.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">⚡</span>
+      <div class="cname">مركز الطاقة المتجددة</div>
+      <span class="badge by">1 برنامج</span>
+      <div class="prog">
+        <div class="pname">مبادرة الطاقة المتجددة للشباب</div>
+        <div class="pdesc">تدريب الشباب على تقنيات الطاقة الشمسية وطاقة الرياح</div>
+        <div class="pfooter"><span class="pdate">بداية: ٢٢٥/٧/١</span><a class="plink" href="#">التفاصيل ←</a></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-skills.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">📚</span>
+      <div class="cname">مركز تطوير المهارات</div>
+      <span class="badge bn">لا توجد برامج حالياً</span>
+      <ul class="clist"><li>برامج تدريبية متخصصة</li><li>ورش عمل عملية</li><li>شهادات معتمدة</li></ul>
+      <div class="csoon">قريباً</div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-digital.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">💻</span>
+      <div class="cname">مركز الابتكار الرقمي</div>
+      <span class="badge bn">لا توجد برامج حالياً</span>
+      <ul class="clist"><li>برامج تدريبية متخصصة</li><li>ورش عمل عملية</li><li>شهادات معتمدة</li></ul>
+      <div class="csoon">قريباً</div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-sustainability.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">🌱</span>
+      <div class="cname">مركز التنمية المستدامة</div>
+      <span class="badge bn">لا توجد برامج حالياً</span>
+      <ul class="clist"><li>برامج تدريبية متخصصة</li><li>ورش عمل عملية</li><li>شهادات معتمدة</li></ul>
+      <div class="csoon">قريباً</div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-research.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">🔬</span>
+      <div class="cname">مركز البحث العلمي</div>
+      <span class="badge bn">لا توجد برامج حالياً</span>
+      <ul class="clist"><li>برامج تدريبية متخصصة</li><li>ورش عمل عملية</li><li>شهادات معتمدة</li></ul>
+      <div class="csoon">قريباً</div>
+    </div>
+
+    <div class="card" onclick="window.location.href='center-excellence.html'" style="cursor:pointer">
+      <button class="star" onclick="toggleStar(this)">☆</button>
+      <span class="emo">🏆</span>
+      <div class="cname">مركز التميز البحثي</div>
+      <span class="badge bn">لا توجد برامج حالياً</span>
+      <ul class="clist"><li>برامج تدريبية متخصصة</li><li>ورش عمل عملية</li><li>شهادات معتمدة</li></ul>
+      <div class="csoon">قريباً</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const html = document.documentElement;
+const saved = localStorage.getItem('theme') || 'light';
+html.setAttribute('data-theme', saved);
+
+function toggleTheme() {
+  const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+}
+
+function toggleStar(btn) {
+  btn.classList.toggle('on');
+  btn.textContent = btn.classList.contains('on') ? '★' : '☆';
+}
+
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', function(e) {
+    if (e.target.closest('.star') || e.target.closest('.plink')) return;
+    const rect = card.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 2;
+    const el = document.createElement('span');
+    el.style.cssText = `position:absolute;width:${size}px;height:${size}px;border-radius:50%;background:var(--accent);opacity:.07;top:${e.clientY-rect.top-size/2}px;left:${e.clientX-rect.left-size/2}px;transform:scale(0);pointer-events:none;z-index:0;transition:transform .5s ease,opacity .5s ease`;
+    card.appendChild(el);
+    requestAnimationFrame(() => { el.style.transform='scale(1)'; el.style.opacity='0'; });
+    setTimeout(() => el.remove(), 500);
+  });
+});
+</script>
+</body>
+</html>

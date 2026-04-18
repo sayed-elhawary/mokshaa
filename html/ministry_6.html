@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>برنامج بداية - جهاز تنمية المشروعات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;transition:background .5s,color .5s;}
+[data-theme="dark"]{--bg:#060818;--bg2:rgba(255,255,255,0.04);--bg3:rgba(255,255,255,0.07);--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.18);--text:#fff;--text2:rgba(255,255,255,0.55);--text3:rgba(255,255,255,0.28);--nav:rgba(6,8,24,0.75);}
+[data-theme="light"]{--bg:#fdf4ff;--bg2:rgba(255,255,255,0.92);--bg3:#fff;--border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.14);--text:#0f172a;--text2:#475569;--text3:#94a3b8;--nav:rgba(253,244,255,0.88);}
+body{background:var(--bg);color:var(--text);}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .5s;}
+[data-theme="light"] #bg{opacity:.2;}
+
+.theme-toggle{position:fixed;top:18px;left:18px;z-index:200;display:flex;align-items:center;background:var(--bg2);border:1px solid var(--border2);border-radius:50px;padding:4px;gap:3px;backdrop-filter:blur(14px);box-shadow:0 4px 20px rgba(0,0,0,0.18);}
+.tbtn{display:flex;align-items:center;gap:5px;padding:8px 15px;border-radius:50px;border:none;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .3s;color:var(--text3);background:transparent;}
+.tbtn.dk{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#c7d2fe;box-shadow:0 4px 14px rgba(99,102,241,.4);}
+.tbtn.lt{background:linear-gradient(135deg,#fef9c3,#fde68a);color:#854d0e;box-shadow:0 4px 14px rgba(234,179,8,.3);}
+.back-bar{position:fixed;top:18px;right:18px;z-index:200;}
+.back-btn{display:flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--border2);color:var(--text2);font-size:13px;font-weight:700;padding:9px 17px;border-radius:50px;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .25s;backdrop-filter:blur(14px);box-shadow:0 4px 20px rgba(0,0,0,0.15);}
+.back-btn:hover{color:var(--text);transform:translateX(3px);}
+.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:22px 160px;border-bottom:1px solid var(--border);backdrop-filter:blur(14px);background:var(--nav);}
+.nav-brand{color:var(--text3);font-size:13px;font-weight:700;}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding:52px 24px 40px;text-align:center;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,#EC489918 0%,transparent 68%);pointer-events:none;}
+[data-theme="light"] .hero::before{background:radial-gradient(ellipse,#EC48990e 0%,transparent 70%);}
+.ministry-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:6px 16px;border-radius:50px;margin-bottom:20px;background:rgba(236,72,153,0.15);color:#f9a8d4;border:1px solid rgba(236,72,153,0.35);animation:fadeUp .5s ease both;}
+[data-theme="light"] .ministry-tag{background:#fce7f3;color:#9d174d;border-color:#f9a8d4;}
+.hero-title{font-size:clamp(28px,5vw,54px);font-weight:900;line-height:1.2;margin-bottom:12px;
+  background:linear-gradient(90deg,#fff 0%,#f9a8d4 40%,#EC4899 70%,#fff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200%;
+  animation:fadeUp .5s .1s ease both,shimmer 4s linear infinite;}
+[data-theme="light"] .hero-title{background:linear-gradient(90deg,#0f172a,#EC4899,#be185d,#0f172a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200%;}
+.hero-sub{color:var(--text2);font-size:15px;max-width:620px;margin:0 auto;line-height:1.7;animation:fadeUp .5s .2s ease both;position:relative;z-index:1;}
+.active-badge{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.35);color:#f9a8d4;font-size:13px;font-weight:700;padding:9px 20px;border-radius:50px;animation:fadeUp .5s .3s ease both;}
+[data-theme="light"] .active-badge{background:#fce7f3;color:#9d174d;border-color:#f9a8d4;}
+.pulse{width:8px;height:8px;border-radius:50%;background:#EC4899;animation:blink 1.4s infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+/* LOAN CARDS */
+.loan-row{max-width:780px;margin:32px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;position:relative;z-index:1;}
+.lc{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:18px 20px;animation:fadeUp .5s ease both;transition:all .3s;text-align:center;}
+[data-theme="light"] .lc{box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+.lc:hover{border-color:rgba(236,72,153,0.4);transform:translateY(-3px);}
+[data-theme="dark"] .lc:hover{box-shadow:0 10px 26px rgba(236,72,153,0.08);}
+[data-theme="light"] .lc:hover{box-shadow:0 10px 26px rgba(236,72,153,0.1);}
+.lc-icon{font-size:28px;margin-bottom:8px;}
+.lc-val{font-size:18px;font-weight:900;color:var(--text);margin-bottom:3px;}
+.lc-lbl{font-size:11px;color:var(--text3);}
+
+/* CONTENT */
+.content{max-width:780px;margin:24px auto 0;padding:0 20px 24px;position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:22px;padding:26px 24px;animation:fadeUp .5s ease both;transition:all .3s;}
+[data-theme="light"] .sc{box-shadow:0 2px 12px rgba(0,0,0,0.05);}
+.sc:hover{border-color:rgba(236,72,153,0.2);}
+[data-theme="dark"] .sc:hover{box-shadow:0 14px 36px rgba(236,72,153,0.08);}
+[data-theme="light"] .sc:hover{box-shadow:0 12px 32px rgba(236,72,153,0.08);}
+.st{font-size:17px;font-weight:900;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.sd{width:4px;height:22px;border-radius:4px;flex-shrink:0;}
+.list-item{display:flex;align-items:flex-start;gap:11px;font-size:14px;color:var(--text2);padding:11px 13px;border-radius:11px;margin-bottom:8px;background:var(--bg3);border-right:3px solid #EC4899;transition:background .2s;}
+[data-theme="light"] .list-item{background:#fdf4ff;}
+.li-ico{font-size:15px;flex-shrink:0;margin-top:1px;}
+
+/* DOCS */
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:500px){.docs-grid{grid-template-columns:1fr;}}
+.doc-item{display:flex;align-items:center;gap:10px;background:var(--bg3);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--text2);border:1px solid var(--border);}
+[data-theme="light"] .doc-item{background:#fdf4ff;}
+.doc-icon{font-size:18px;flex-shrink:0;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:0;}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+.step:last-child{border-bottom:none;padding-bottom:0;}
+.step-num{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#EC4899,#f43f5e);color:white;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.step-body{flex:1;}
+.step-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:3px;}
+.step-desc{font-size:13px;color:var(--text2);line-height:1.6;}
+
+/* TAX BOX */
+.tax-box{background:rgba(236,72,153,0.08);border:1px solid rgba(236,72,153,0.25);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;}
+[data-theme="light"] .tax-box{background:#fce7f3;border-color:#f9a8d4;}
+.tax-icon{font-size:28px;flex-shrink:0;}
+.tax-text{font-size:14px;color:var(--text2);line-height:1.7;}
+.tax-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px;}
+
+.actions{max-width:780px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1;}
+@media(max-width:480px){.actions{grid-template-columns:1fr;}}
+.btn-p{padding:15px;border-radius:15px;border:none;background:linear-gradient(135deg,#EC4899,#f43f5e);color:white;font-size:15px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .25s;}
+.btn-p:hover{opacity:.85;transform:translateY(-2px);box-shadow:0 12px 28px rgba(236,72,153,.35);}
+.btn-s{padding:15px;border-radius:15px;border:1.5px solid var(--border2);background:var(--bg2);color:var(--text2);font-family:'Cairo',sans-serif;font-size:15px;font-weight:800;cursor:pointer;transition:all .25s;}
+.btn-s:hover{color:var(--text);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:#EC489988;border-radius:10px;}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="theme-toggle">
+  <button class="tbtn dk" id="btnD" onclick="setT('dark')">🌙 ليلي</button>
+  <button class="tbtn" id="btnL" onclick="setT('light')">☀️ نهاري</button>
+</div>
+<div class="back-bar">
+  <div class="back-bar">
+   <button class="back-btn" onclick="window.location.href='ministries.html'">← رجوع</button>
+</div>
+</div>
+<nav class="nav"><div class="nav-brand">منصة المبادرات الحكومية للشباب</div></nav>
+
+<div class="hero">
+  <div class="ministry-tag">🚀 جهاز تنمية المشروعات المتوسطة والصغيرة ومتناهية الصغر</div>
+  <h1 class="hero-title">برنامج بداية</h1>
+  <p class="hero-sub">دعم المشاريع الصغيرة والمتوسطة للشباب بقروض ميسرة بفائدة أقل من البنوك — خصص الجهاز ٤٤ مليار جنيه لدعم ٣ ملايين مشروع وتوظيف ٤.٥ مليون شاب</p>
+  <div style="display:flex;justify-content:center;">
+    <div class="active-badge"><span class="pulse"></span> التقديم مفتوح — يمكنك التقديم الآن</div>
+  </div>
+</div>
+
+<div class="loan-row">
+  <div class="lc" style="animation-delay:.1s"><div class="lc-icon">🏭</div><div class="lc-val">١٥ مليون جنيه</div><div class="lc-lbl">مشروعات صغيرة صناعية وزراعية</div></div>
+  <div class="lc" style="animation-delay:.15s"><div class="lc-icon">🏢</div><div class="lc-val">٣٠ مليون جنيه</div><div class="lc-lbl">مشروعات متوسطة</div></div>
+  <div class="lc" style="animation-delay:.2s"><div class="lc-icon">⚙️</div><div class="lc-val">٨٠٪</div><div class="lc-lbl">نسبة تمويل الآلات والمعدات</div></div>
+  <div class="lc" style="animation-delay:.25s"><div class="lc-icon">💵</div><div class="lc-val">١٠٠٪</div><div class="lc-lbl">تمويل رأس المال العامل</div></div>
+</div>
+
+<div class="content">
+
+  <!-- المزايا -->
+  <div class="sc" style="animation-delay:.3s">
+    <div class="st" style="color:#f9a8d4"><div class="sd" style="background:linear-gradient(135deg,#EC4899,#f43f5e)"></div>المزايا والتسهيلات</div>
+    <div class="list-item"><span class="li-ico">💰</span> سعر فائدة يقل عن أسعار البنوك التجارية</div>
+    <div class="list-item"><span class="li-ico">🏦</span> تمويل يصل إلى ٣٠ مليون جنيه للمشروعات المتوسطة</div>
+    <div class="list-item"><span class="li-ico">📊</span> مساعدة مجانية في إعداد دراسة الجدوى داخل الجهاز</div>
+    <div class="list-item"><span class="li-ico">🎓</span> برامج تدريبية متخصصة في إدارة المشروعات وريادة الأعمال</div>
+    <div class="list-item"><span class="li-ico">🗺️</span> تعريف بفرص الاستثمار المتاحة في كل محافظة</div>
+    <div class="list-item"><span class="li-ico">🤝</span> مساندة فنية وإدارية طوال فترة المشروع</div>
+    <div class="tax-box" style="margin-top:8px;">
+      <span class="tax-icon">⭐</span>
+      <div>
+        <div class="tax-title">إعفاء ضريبي لمدة ٥ سنوات!</div>
+        <div class="tax-text">المشروعات الفردية الجديدة الحاصلة على تمويل قبل بدء مزاولة النشاط الفعلي تستفيد من إعفاء ضريبي كامل لمدة خمس سنوات</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- شروط التمويل -->
+  <div class="sc" style="animation-delay:.36s">
+    <div class="st" style="color:#818cf8"><div class="sd" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"></div>شروط التمويل والأهلية</div>
+    <div class="list-item" style="border-right-color:#818cf8"><span class="li-ico">ℹ️</span> السن لا يقل عن ٢١ سنة (الأهلية القانونية)</div>
+    <div class="list-item" style="border-right-color:#818cf8"><span class="li-ico">ℹ️</span> حسن السير والسلوك — فيش جنائي خالٍ من أي سابقة</div>
+    <div class="list-item" style="border-right-color:#818cf8"><span class="li-ico">ℹ️</span> تفرغ صاحب المشروع وتواجده في نفس المحافظة محل النشاط</div>
+    <div class="list-item" style="border-right-color:#818cf8"><span class="li-ico">ℹ️</span> توافر الجدوى الفنية والاقتصادية للمشروع</div>
+    <div class="list-item" style="border-right-color:#818cf8"><span class="li-ico">ℹ️</span> مطابقة المشروع للالتزامات البيئية المعمول بها</div>
+    <div class="list-item" style="border-right-color:#818cf8"><span class="li-ico">ℹ️</span> قدرة المشروع على توليد تدفقات نقدية لسداد القرض</div>
+  </div>
+
+  <!-- المستندات -->
+  <div class="sc" style="animation-delay:.42s">
+    <div class="st" style="color:#f59e0b"><div class="sd" style="background:linear-gradient(135deg,#f59e0b,#f97316)"></div>المستندات المطلوبة للتقديم</div>
+    <div class="docs-grid">
+      <div class="doc-item"><span class="doc-icon">🪪</span> بطاقة الرقم القومي</div>
+      <div class="doc-item"><span class="doc-icon">🏪</span> السجل التجاري</div>
+      <div class="doc-item"><span class="doc-icon">💳</span> البطاقة الضريبية</div>
+      <div class="doc-item"><span class="doc-icon">📑</span> دراسة جدوى فنية واقتصادية</div>
+      <div class="doc-item"><span class="doc-icon">📜</span> التراخيص اللازمة لمباشرة النشاط</div>
+      <div class="doc-item"><span class="doc-icon">🏠</span> عقد ملكية أو إيجار مقر المشروع</div>
+      <div class="doc-item"><span class="doc-icon">🚔</span> صحيفة الحالة الجنائية (فيش)</div>
+      <div class="doc-item"><span class="doc-icon">🧾</span> إيصال مرافق لمقر المتقدم</div>
+    </div>
+    <div style="margin-top:12px;padding:12px 14px;background:rgba(16,185,129,0.08);border-radius:12px;font-size:13px;color:var(--text2);border-right:3px solid #10B981;">
+      💡 <strong style="color:var(--text)">ملاحظة:</strong> دراسة الجدوى لا يشترط أن تكون من جهة متخصصة — يمكن إعدادها مجاناً داخل الجهاز نفسه
+    </div>
+  </div>
+
+  <!-- خطوات التقديم -->
+  <div class="sc" style="animation-delay:.48s">
+    <div class="st" style="color:#38bdf8"><div class="sd" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)"></div>خطوات التقديم</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">١</div>
+        <div class="step-body"><div class="step-title">التسجيل على المنصة أو زيارة الفرع</div><div class="step-desc">سجّل على المنصة الإلكترونية <span style="color:#EC4899;font-weight:700">www.msme.eg</span> أو توجه لأقرب فرع للجهاز في محافظتك</div></div>
+      </div>
+      <div class="step">
+        <div class="step-num">٢</div>
+        <div class="step-body"><div class="step-title">استيفاء طلب التمويل</div><div class="step-desc">ملء استمارة طلب التمويل إلكترونياً أو ورقياً مع تحديد نوع المشروع والتمويل المطلوب</div></div>
+      </div>
+      <div class="step">
+        <div class="step-num">٣</div>
+        <div class="step-body"><div class="step-title">تقديم المستندات</div><div class="step-desc">تسليم جميع الأوراق المطلوبة لمختص الجهاز في الفرع أو رفعها على المنصة الإلكترونية</div></div>
+      </div>
+      <div class="step">
+        <div class="step-num">٤</div>
+        <div class="step-body"><div class="step-title">دراسة الجدوى والمراجعة</div><div class="step-desc">يقوم الجهاز بدراسة طلبك والتحقق من الجدوى الاقتصادية والمطابقة البيئية للمشروع</div></div>
+      </div>
+      <div class="step">
+        <div class="step-num">٥</div>
+        <div class="step-body"><div class="step-title">الموافقة وصرف التمويل</div><div class="step-desc">بعد الموافقة يُصرف التمويل مع بدء البرامج التدريبية والمساندة الفنية والإدارية</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="actions">
+  <button class="btn-p" onclick="window.open('https://www.msme.eg','_blank')">🌐 منصة التقديم الإلكتروني</button>
+  <button class="btn-s" onclick="window.print()">🖨️ طباعة التفاصيل</button>
+</div>
+
+<script>
+function setT(t){
+  document.documentElement.setAttribute('data-theme',t);
+  localStorage.setItem('theme',t);
+  document.getElementById('btnD').className='tbtn'+(t==='dark'?' dk':'');
+  document.getElementById('btnL').className='tbtn'+(t==='light'?' lt':'');
+  initP(t);
+}
+function goBack(){if(document.referrer)history.back();else window.location.href='ministry_6.html';}
+const st=localStorage.getItem('theme')||'dark';
+document.documentElement.setAttribute('data-theme',st);
+if(st==='light'){document.getElementById('btnD').className='tbtn';document.getElementById('btnL').className='tbtn lt';}
+let af;
+function initP(theme){
+  cancelAnimationFrame(af);
+  const c=document.getElementById('bg'),ctx=c.getContext('2d');
+  let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight;}rs();window.onresize=rs;
+  const dk=theme==='dark';const pts=[];
+  for(let i=0;i<(dk?65:40);i++)pts.push({x:Math.random()*3000,y:Math.random()*2000,vx:(Math.random()-.5)*(dk?.35:.2),vy:(Math.random()-.5)*(dk?.35:.2),r:Math.random()*(dk?1.6:.9)+.3,a:Math.random()*(dk?.5:.2)+.1});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='#EC4899';ctx.globalAlpha=p.a;ctx.fill();});
+    ctx.globalAlpha=1;
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(236,72,153,${(1-d/110)*(dk?.13:.05)})`;ctx.lineWidth=.5;ctx.stroke();}}
+    af=requestAnimationFrame(draw);}
+  draw();
+}
+initP(st);
+</script>
+</body>
+</html>

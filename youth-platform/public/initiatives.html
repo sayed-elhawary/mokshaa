@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>المبادرات - منصة الشباب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* Theme Variables */
+[data-theme="dark"]{
+  --bg:#060818;
+  --bg2:rgba(255,255,255,0.04);
+  --bg3:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.18);
+  --text:#fff;
+  --text2:rgba(255,255,255,0.7);
+  --text3:rgba(255,255,255,0.4);
+  --nav:rgba(6,8,24,0.85);
+  --card:rgba(255,255,255,0.03);
+  --card-hover:rgba(255,255,255,0.06);
+  --hero-grad:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#312e81 100%);
+  --shadow:rgba(0,0,0,0.4);
+}
+
+[data-theme="light"]{
+  --bg:#f0f4ff;
+  --bg2:rgba(255,255,255,0.95);
+  --bg3:#fff;
+  --border:rgba(0,0,0,0.08);
+  --border2:rgba(0,0,0,0.15);
+  --text:#1a1f36;
+  --text2:#475569;
+  --text3:#94a3b8;
+  --nav:rgba(255,255,255,0.92);
+  --card:#fff;
+  --card-hover:#fff;
+  --hero-grad:linear-gradient(135deg,#1e3a8a 0%,#4f6ef7 50%,#7c3aed 100%);
+  --shadow:rgba(0,0,0,0.1);
+}
+
+body{
+  font-family:'Cairo',sans-serif;
+  direction:rtl;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .4s,color .4s;
+}
+
+/* Animated Background */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:0.6;
+}
+[data-theme="light"] #bg-canvas{opacity:0.3;}
+
+/* Theme Toggle */
+.theme-toggle{
+  display:flex;
+  align-items:center;
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:50px;
+  padding:4px;
+  gap:3px;
+  backdrop-filter:blur(14px);
+}
+.tbtn{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:8px 16px;
+  border-radius:50px;
+  border:none;
+  font-family:'Cairo',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .3s;
+  color:var(--text3);
+  background:transparent;
+}
+.tbtn.active-dark{
+  background:linear-gradient(135deg,#1e1b4b,#312e81);
+  color:#c7d2fe;
+  box-shadow:0 4px 14px rgba(99,102,241,.4);
+}
+.tbtn.active-light{
+  background:linear-gradient(135deg,#fef9c3,#fde68a);
+  color:#854d0e;
+  box-shadow:0 4px 14px rgba(234,179,8,.3);
+}
+
+/* Navbar */
+.navbar{
+  background:var(--nav);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(20px);
+  transition:background .4s,border .4s;
+}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-logo{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#4f6ef7,#7c3aed);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 15px rgba(79,110,247,0.3);
+}
+.nav-logo svg{width:22px;height:22px;fill:white}
+.nav-title{font-size:16px;font-weight:900;color:var(--text)}
+.nav-sub{font-size:11px;color:var(--text3)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.user-welcome{
+  font-size:13px;
+  color:var(--text2);
+  background:var(--bg2);
+  padding:6px 14px;
+  border-radius:30px;
+  border:1px solid var(--border);
+}
+.logout-btn{
+  padding:8px 18px;
+  border-radius:24px;
+  border:1.5px solid var(--border2);
+  background:var(--bg2);
+  color:var(--text2);
+  font-family:'Cairo',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+  backdrop-filter:blur(10px);
+}
+.logout-btn:hover{border-color:#ef4444;color:#ef4444}
+
+/* Hero */
+.hero{
+  background:var(--hero-grad);
+  padding:56px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:800px;
+  height:500px;
+  background:radial-gradient(ellipse,rgba(139,92,246,0.25) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero h1{
+  font-size:34px;
+  font-weight:900;
+  color:white;
+  margin-bottom:10px;
+  position:relative;
+  z-index:1;
+  text-shadow:0 2px 20px rgba(0,0,0,0.2);
+}
+.hero p{
+  font-size:15px;
+  color:rgba(255,255,255,.8);
+  max-width:480px;
+  margin:0 auto 28px;
+  position:relative;
+  z-index:1;
+}
+.hero-stats{
+  display:flex;
+  gap:40px;
+  justify-content:center;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:1;
+}
+.hstat{text-align:center;color:white}
+.hstat-num{
+  font-size:28px;
+  font-weight:900;
+  background:linear-gradient(135deg,#fff,#c7d2fe);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hstat-lbl{font-size:12px;opacity:.75;margin-top:2px}
+
+/* Container */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:48px 32px;
+  position:relative;
+  z-index:1;
+}
+.section-title{
+  font-size:22px;
+  font-weight:900;
+  color:var(--text);
+  margin-bottom:6px;
+}
+.section-sub{
+  font-size:14px;
+  color:var(--text3);
+  margin-bottom:32px;
+}
+
+/* Cards Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:22px;
+}
+.card{
+  background:var(--card);
+  border-radius:22px;
+  padding:30px 26px;
+  border:1.5px solid var(--border);
+  cursor:pointer;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--accent);
+  background:var(--card-hover);
+}
+.card-icon-wrap{
+  width:64px;
+  height:64px;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+  position:relative;
+  z-index:1;
+  transition:transform .3s;
+}
+.card:hover .card-icon-wrap{transform:scale(1.08);}
+.card-icon-wrap svg{width:28px;height:28px;transition:transform .3s;}
+.card-name{
+  font-size:19px;
+  font-weight:900;
+  color:var(--text);
+  margin-bottom:8px;
+  position:relative;
+  z-index:1;
+}
+.card-desc{
+  font-size:13px;
+  color:var(--text2);
+  line-height:1.8;
+  margin-bottom:22px;
+  position:relative;
+  z-index:1;
+}
+.card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  z-index:1;
+}
+.count{
+  font-size:13px;
+  font-weight:700;
+  color:var(--accent);
+}
+.explore-btn{
+  padding:10px 22px;
+  border-radius:24px;
+  border:none;
+  color:white;
+  font-family:'Cairo',sans-serif;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:all .3s;
+  background:var(--accent);
+  box-shadow:0 4px 15px var(--accent-shadow);
+}
+.explore-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 6px 20px var(--accent-shadow);
+}
+
+/* Card Colors */
+.blue{--accent:#4f6ef7;--accent-light:#4f6ef7;--accent-shadow:rgba(79,110,247,0.25);}
+.blue .card-icon-wrap{background:rgba(79,110,247,0.12);}
+.blue .card-icon-wrap svg{fill:#4f6ef7;}
+
+.purple{--accent:#7c3aed;--accent-light:#7c3aed;--accent-shadow:rgba(124,58,237,0.25);}
+.purple .card-icon-wrap{background:rgba(124,58,237,0.12);}
+.purple .card-icon-wrap svg{fill:#7c3aed;}
+
+.orange{--accent:#f97316;--accent-light:#f97316;--accent-shadow:rgba(249,115,22,0.25);}
+.orange .card-icon-wrap{background:rgba(249,115,22,0.12);}
+.orange .card-icon-wrap svg{fill:#f97316;}
+
+.green{--accent:#10b981;--accent-light:#10b981;--accent-shadow:rgba(16,185,129,0.25);}
+.green .card-icon-wrap{background:rgba(16,185,129,0.12);}
+.green .card-icon-wrap svg{fill:#10b981;}
+
+.gold{--accent:#f59e0b;--accent-light:#f59e0b;--accent-shadow:rgba(245,158,11,0.25);}
+.gold .card-icon-wrap{background:rgba(245,158,11,0.12);}
+.gold .card-icon-wrap svg{fill:#f59e0b;}
+
+.red{--accent:#ef4444;--accent-light:#ef4444;--accent-shadow:rgba(239,68,68,0.25);}
+.red .card-icon-wrap{background:rgba(239,68,68,0.12);}
+.red .card-icon-wrap svg{fill:#ef4444;}
+
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px);}
+  to{opacity:1;transform:none;}
+}
+.card{animation:fadeUp .5s ease both;}
+.card:nth-child(1){animation-delay:.1s;}
+.card:nth-child(2){animation-delay:.15s;}
+.card:nth-child(3){animation-delay:.2s;}
+.card:nth-child(4){animation-delay:.25s;}
+.card:nth-child(5){animation-delay:.3s;}
+.card:nth-child(6){animation-delay:.35s;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#6C63FF88;border-radius:10px;}
+
+/* Responsive */
+@media(max-width:640px){
+  .navbar{padding:0 16px}
+  .hero{padding:40px 16px}
+  .hero h1{font-size:24px}
+  .container{padding:28px 16px}
+  .hero-stats{gap:24px}
+  .theme-toggle{padding:3px;}
+  .tbtn{padding:6px 12px;font-size:11px;}
+  .user-welcome{display:none;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+    <div><div class="nav-title">منصة المبادرات</div><div class="nav-sub">الحكومية للشباب</div></div>
+  </div>
+  <div class="nav-right">
+    <div class="user-welcome" id="userWelcome">مرحباً، <span id="userName"></span></div>
+    <div class="theme-toggle">
+      <button class="tbtn active-dark" id="btnD" onclick="setTheme('dark')">🌙 ليلي</button>
+      <button class="tbtn" id="btnL" onclick="setTheme('light')">☀️ نهاري</button>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">🚪 تسجيل الخروج</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>🇪🇬 مبادرات الشباب المصري</h1>
+  <p>اكتشف مئات المبادرات والفرص الحكومية المصممة خصيصا لتمكين شباب مصر</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">+100</div><div class="hstat-lbl">مبادرة</div></div>
+    <div class="hstat"><div class="hstat-num">33</div><div class="hstat-lbl">وزارة</div></div>
+    <div class="hstat"><div class="hstat-num">14</div><div class="hstat-lbl">محافظة</div></div>
+    <div class="hstat"><div class="hstat-num">+20</div><div class="hstat-lbl">جامعة</div></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section-title">📌 تصفح حسب الفئة</div>
+  <div class="section-sub">اختر الفئة التي تناسبك واستكشف المبادرات المتاحة</div>
+  <div class="grid">
+
+    <div class="card blue" onclick="window.location.href='ministries.html'">
+      <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 3L2 9v1h20V9L12 3zM4 11v7H2v2h20v-2h-2v-7h-2v7h-4v-7h-2v7H8v-7H4z"/></svg></div>
+      <div class="card-name">🏛️ الوزارات والجهات الرسمية</div>
+      <div class="card-desc">33 وزارة وجهة رسمية تقدم مبادرات للشباب</div>
+      <div class="card-footer"><span class="count">33 وزارة</span><button class="explore-btn">استكشف الآن</button></div>
+    </div>
+
+    <div class="card purple" onclick="window.location.href='centers.html'">
+      <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></div>
+      <div class="card-name">🏢 المراكز</div>
+      <div class="card-desc">مراكز الابداع والابتكار والتدريب للشباب</div>
+      <div class="card-footer"><span class="count">+10 مركز</span><button class="explore-btn">استكشف الآن</button></div>
+    </div>
+
+    <div class="card orange" onclick="window.location.href='conferences.html'">
+      <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+      <div class="card-name">🎤 المؤتمرات</div>
+      <div class="card-desc">المؤتمرات والفعاليات الحكومية للشباب</div>
+      <div class="card-footer"><span class="count">+4 مؤتمرات</span><button class="explore-btn">استكشف الآن</button></div>
+    </div>
+
+    <div class="card green" onclick="window.location.href='foreign-universities.html'">
+      <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg></div>
+      <div class="card-name">🌍 الجامعات الاجنبية</div>
+      <div class="card-desc">فرص الدراسة في افضل الجامعات العالمية</div>
+      <div class="card-footer"><span class="count">+10 جامعة</span><button class="explore-btn">استكشف الآن</button></div>
+    </div>
+
+    <div class="card gold" onclick="window.location.href='arab-universities.html'">
+      <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18V16l7 4 7-4v-4.82L23 9 12 3zm6 8.99l-6 3.27-6-3.27V11l6-3.27 6 3.27v.99zM5 13.18v2.82l7 4 7-4v-2.82L12 16l-7-2.82z"/></svg></div>
+      <div class="card-name">🤝 الجامعات العربية</div>
+      <div class="card-desc">برامج ومنح من الجامعات العربية المرموقة</div>
+      <div class="card-footer"><span class="count">+10 جامعة</span><button class="explore-btn">استكشف الآن</button></div>
+    </div>
+
+    <div class="card red" onclick="window.location.href='governorates.html'">
+      <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+      <div class="card-name">🗺️ المحافظات</div>
+      <div class="card-desc">مبادرات حكومية على مستوى المحافظات</div>
+      <div class="card-footer"><span class="count">14 محافظة</span><button class="explore-btn">استكشف الآن</button></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===================== التحقق من جلسة تسجيل الدخول =====================
+const API_URL = 'http://localhost:3000/api';
+
+function checkAuth() {
+  const userStr = localStorage.getItem('user');
+  if (!userStr) {
+    // لا يوجد مستخدم مسجل دخول -> العودة إلى صفحة تسجيل الدخول
+    window.location.href = '/';
+    return null;
+  }
+  
+  try {
+    const user = JSON.parse(userStr);
+    document.getElementById('userName').textContent = user.fullName || 'شاب مصري';
+    return user;
+  } catch (e) {
+    window.location.href = '/';
+    return null;
+  }
+}
+
+// تسجيل الخروج
+function doLogout() {
+  localStorage.removeItem('user');
+  window.location.href = '/';
+}
+
+// ===================== الثيم (داكن / نهاري) =====================
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  
+  const btnD = document.getElementById('btnD');
+  const btnL = document.getElementById('btnL');
+  
+  if (theme === 'dark') {
+    btnD.className = 'tbtn active-dark';
+    btnL.className = 'tbtn';
+  } else {
+    btnD.className = 'tbtn';
+    btnL.className = 'tbtn active-light';
+  }
+  
+  initParticles(theme);
+}
+
+// تحميل الثيم المحفوظ
+const savedTheme = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+if (savedTheme === 'light') {
+  document.getElementById('btnD').className = 'tbtn';
+  document.getElementById('btnL').className = 'tbtn active-light';
+}
+
+// ===================== الخلفية المتحركة (Particles) =====================
+let animationFrame;
+function initParticles(theme) {
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  
+  const isDark = theme === 'dark';
+  const particles = [];
+  const particleCount = isDark ? 70 : 45;
+  
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * (isDark ? 0.4 : 0.25),
+      vy: (Math.random() - 0.5) * (isDark ? 0.4 : 0.25),
+      r: Math.random() * (isDark ? 1.8 : 1) + 0.4,
+      a: Math.random() * (isDark ? 0.5 : 0.25) + 0.1
+    });
+  }
+  
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? '#6C63FF' : '#4f6ef7';
+      ctx.globalAlpha = p.a;
+      ctx.fill();
+    });
+    
+    ctx.globalAlpha = 1;
+    
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 120) * (isDark ? 0.15 : 0.08)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    
+    animationFrame = requestAnimationFrame(draw);
+  }
+  
+  draw();
+}
+
+// ===================== تشغيل التحقق عند تحميل الصفحة =====================
+window.onload = () => {
+  const user = checkAuth();
+  if (user) {
+    initParticles(savedTheme);
+  }
+};
+</script>
+</body>
+</html>

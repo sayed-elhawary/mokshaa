@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>تسجيل الدخول - منصة المبادرات الحكومية للشباب</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0d1b2a; }
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: flex; }
+  #login-page, #signup-page {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a2f4a 50%, #0d2a2a 100%);
+    align-items: center; justify-content: center;
+    min-height: 100vh; padding: 20px; direction: rtl;
+  }
+  .card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 40px 36px;
+    width: 100%; max-width: 440px;
+  }
+  .signup-card { max-width: 480px; }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, #2ed8b6, #3db8f0);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .avatar svg { width: 36px; height: 36px; fill: white; }
+  .card h1 { color: white; font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+  .card .subtitle { color: rgba(255,255,255,0.55); font-size: 13px; text-align: center; margin-bottom: 28px; }
+  .field-label { color: rgba(255,255,255,0.75); font-size: 13px; margin-bottom: 6px; display: block; }
+  .input-wrap {
+    display: flex; align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 0 14px; margin-bottom: 18px;
+  }
+  .input-wrap input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: white; font-size: 14px; padding: 14px 0;
+    text-align: right; direction: rtl;
+  }
+  .input-wrap input::placeholder { color: rgba(255,255,255,0.3); }
+  .btn-login, .btn-create {
+    width: 100%; padding: 16px;
+    background: linear-gradient(90deg, #2ed8b6, #3db8f0);
+    border: none; border-radius: 10px;
+    color: white; font-size: 16px; font-weight: 700;
+    cursor: pointer; margin-bottom: 16px; font-family: inherit;
+  }
+  .btn-login:hover, .btn-create:hover { opacity: 0.9; transform: scale(1.01); transition: all 0.2s; }
+  .btn-signup {
+    width: 100%; padding: 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; color: white; font-size: 15px; font-weight: 600;
+    cursor: pointer; margin-bottom: 20px;
+  }
+  .btn-signup:hover { background: rgba(255,255,255,0.14); }
+  .error-msg { color: #ff6b6b; font-size: 12px; margin-top: -14px; margin-bottom: 12px; text-align: right; }
+  .success-msg { color: #2ed8b6; font-size: 12px; margin-bottom: 10px; text-align: right; }
+  .signup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .signup-grid .full { grid-column: 1/-1; }
+  .back-link { text-align: center; margin-top: 14px; color: rgba(255,255,255,0.45); }
+  .back-link a { color: #2ed8b6; cursor: pointer; text-decoration: none; }
+  .footer-link { text-align: center; font-size: 13px; color: rgba(255,255,255,0.45); }
+  .footer-link a { color: #2ed8b6; cursor: pointer; text-decoration: none; }
+  .or-divider {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.3); font-size: 13px; margin-bottom: 16px;
+  }
+  .or-divider::before, .or-divider::after { content: ''; flex: 1; border-top: 1px solid rgba(255,255,255,0.15); }
+</style>
+</head>
+<body>
+
+<!-- صفحة تسجيل الدخول -->
+<div id="login-page" class="page active">
+  <div class="card">
+    <div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+    <h1>مرحباً بك</h1>
+    <div class="subtitle">منصة المبادرات الحكومية للشباب</div>
+    <label class="field-label">البريد الإلكتروني</label>
+    <div class="input-wrap"><input type="email" id="login-email" placeholder="example@email.com" /></div>
+    <label class="field-label">كلمة المرور</label>
+    <div class="input-wrap"><input type="password" id="login-password" placeholder="••••••••" /></div>
+    <div id="login-error" class="error-msg" style="display:none"></div>
+    <button class="btn-login" onclick="doLogin()">تسجيل الدخول</button>
+    <div class="or-divider">أو</div>
+    <button class="btn-signup" onclick="showSignup()">إنشاء حساب جديد</button>
+    <div class="footer-link">ليس لديك حساب؟ <a onclick="showSignup()">سجل الآن مجاناً</a></div>
+  </div>
+</div>
+
+<!-- صفحة إنشاء حساب -->
+<div id="signup-page" class="page">
+  <div class="card signup-card">
+    <div class="avatar"><svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+    <h1>إنشاء حساب جديد</h1>
+    <div class="subtitle">انضم إلى منصة المبادرات</div>
+    <div class="signup-grid">
+      <div><input type="text" id="first-name" placeholder="الاسم الأول" class="input-wrap" style="width:100%"></div>
+      <div><input type="text" id="last-name" placeholder="الاسم الأخير" class="input-wrap" style="width:100%"></div>
+      <div class="full"><input type="email" id="signup-email" placeholder="البريد الإلكتروني" class="input-wrap" style="width:100%"></div>
+      <div><input type="password" id="signup-password" placeholder="كلمة المرور" class="input-wrap" style="width:100%"></div>
+      <div><input type="password" id="confirm-password" placeholder="تأكيد كلمة المرور" class="input-wrap" style="width:100%"></div>
+      <div class="full"><input type="tel" id="phone" placeholder="رقم الهاتف" class="input-wrap" style="width:100%"></div>
+    </div>
+    <div id="signup-error" class="error-msg" style="display:none"></div>
+    <div id="signup-success" class="success-msg" style="display:none"></div>
+    <button class="btn-create" onclick="doSignup()">إنشاء الحساب</button>
+    <div class="back-link">لديك حساب بالفعل؟ <a onclick="showLogin()">تسجيل الدخول</a></div>
+  </div>
+</div>
+
+<script>
+  const API_URL = 'http://localhost:3000/api';
+
+  // التحقق: إذا كان هناك مستخدم مسجل دخول مسبقاً -> اذهب مباشرة لصفحة المبادرات
+  window.onload = () => {
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      window.location.href = '/initiatives.html';
+    }
+  };
+
+  async function doLogin() {
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    const errorDiv = document.getElementById('login-error');
+
+    if (!email || !password) {
+      errorDiv.textContent = 'يرجى إدخال البريد الإلكتروني وكلمة المرور';
+      errorDiv.style.display = 'block';
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_URL}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (data.success) {
+        localStorage.setItem('user', JSON.stringify(data.user));
+        // ✅ الانتقال إلى صفحة المبادرات المنفصلة
+        window.location.href = '/initiatives.html';
+      } else {
+        errorDiv.textContent = data.message;
+        errorDiv.style.display = 'block';
+      }
+    } catch (err) {
+      errorDiv.textContent = 'خطأ في الاتصال بالسيرفر. تأكد من تشغيل السيرفر على port 3000';
+      errorDiv.style.display = 'block';
+    }
+  }
+
+  async function doSignup() {
+    const firstName = document.getElementById('first-name').value;
+    const lastName = document.getElementById('last-name').value;
+    const email = document.getElementById('signup-email').value;
+    const password = document.getElementById('signup-password').value;
+    const confirm = document.getElementById('confirm-password').value;
+    const phone = document.getElementById('phone').value;
+    const errorDiv = document.getElementById('signup-error');
+    const successDiv = document.getElementById('signup-success');
+
+    if (!firstName || !lastName || !email || !password || !confirm || !phone) {
+      errorDiv.textContent = 'جميع الحقول مطلوبة';
+      errorDiv.style.display = 'block';
+      successDiv.style.display = 'none';
+      return;
+    }
+
+    if (password !== confirm) {
+      errorDiv.textContent = 'كلمتا المرور غير متطابقتين';
+      errorDiv.style.display = 'block';
+      successDiv.style.display = 'none';
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_URL}/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstName, lastName, email, password, phone })
+      });
+      const data = await res.json();
+      if (data.success) {
+        successDiv.textContent = data.message + '، جاري التحويل إلى صفحة تسجيل الدخول...';
+        successDiv.style.display = 'block';
+        errorDiv.style.display = 'none';
+        setTimeout(() => showLogin(), 1500);
+      } else {
+        errorDiv.textContent = data.message;
+        errorDiv.style.display = 'block';
+        successDiv.style.display = 'none';
+      }
+    } catch (err) {
+      errorDiv.textContent = 'خطأ في الاتصال بالسيرفر';
+      errorDiv.style.display = 'block';
+      successDiv.style.display = 'none';
+    }
+  }
+
+  function showLogin() {
+    document.getElementById('login-page').classList.add('active');
+    document.getElementById('signup-page').classList.remove('active');
+    document.getElementById('login-email').value = '';
+    document.getElementById('login-password').value = '';
+    document.getElementById('signup-error').style.display = 'none';
+    document.getElementById('signup-success').style.display = 'none';
+  }
+
+  function showSignup() {
+    document.getElementById('signup-page').classList.add('active');
+    document.getElementById('login-page').classList.remove('active');
+  }
+</script>
+</body>
+</html>
